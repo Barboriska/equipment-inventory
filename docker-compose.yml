@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  equipment-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: equipment-inventory-api
+    ports:
+      - "8089:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - FASTAPI_ENV=production
+      - DATABASE_URL=sqlite:////app/data/equipment_inventory.db
+      - FORCE_DB_INIT=${FORCE_DB_INIT:-false}
+      # JWT настройки (в продакшене используйте безопасный случайный ключ!)
+      - SECRET_KEY=${SECRET_KEY:-your-secret-key-change-in-production}
+      - ALGORITHM=${ALGORITHM:-HS256}
+      - ACCESS_TOKEN_EXPIRE_MINUTES=${ACCESS_TOKEN_EXPIRE_MINUTES:-30}
+      # CORS настройка (в продакшене укажите конкретные домены)
+      - CORS_ORIGINS=${CORS_ORIGINS:-*}
+      # Пароль администратора
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-admin123}
+    volumes:
+      - ./equipment_inventory.db:/app/equipment_inventory.db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/api/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - equipment_network
+
+networks:
+  equipment_network:
+    driver: bridge
