@@ -441,18 +441,6 @@ sqlite3 equipment_inventory.db "ANALYZE;"
 
 MIT License — см. файл [LICENSE](LICENSE)
 
----
-
-## 👥 Авторы
-
-- **Щербаков Е.Е.**
-- **Кузьмин Н.С.**
-- **Перцуков М.И.**
-
-2 отдел сл. "Р" г. Ставрополь, кабинет 729
-
----
-
 ## 📞 Контакты
 
 По вопросам обращайтесь: [your-email@example.com](mailto:your-email@example.com)
